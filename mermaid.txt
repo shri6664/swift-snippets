@@ -1,0 +1,34 @@
+---
+config:
+  theme: mc
+  layout: elk
+---
+flowchart TB
+ subgraph subGraph0["UI Layer"]
+        VC("View Controller<br>UIHostingController")
+        SUI("SwiftUI View")
+  end
+    SUI -- "1. User Tap/Action<br>(Delegate/Binding)" --> VC
+    VC == "2. Create <b>REQUEST</b><br>(doSomeWork)" ==> INT("Interactor")
+    INT -- "3. Perform Work" --> W1("Orders Worker")
+    W1 -- "4. Return Result" --> INT
+    INT == "5. Pass RESPONSE" ==> PRE("Presenter")
+    PRE == "6. Pass VIEWMODEL" ==> VC
+    VC -- "7. Update Observable State<br>(UI Refreshes)" --> SUI
+    VC -. Route to Next .-> ROU("Router")
+    ROU -. Pass Data .-> INT
+     VC:::view
+     SUI:::sw
+     INT:::logic
+     W1:::worker
+     PRE:::present
+     ROU:::router
+    classDef view fill:#E1F5FE,stroke:#01579b,stroke-width:2px,color:#01579b
+    classDef sw view fill:#B3E5FC,stroke:#01579b,stroke-width:2px,color:#01579b,stroke-dasharray: 5 5
+    classDef logic fill:#FFF3E0,stroke:#E65100,stroke-width:2px,color:#E65100
+    classDef present fill:#E8F5E9,stroke:#1B5E20,stroke-width:2px,color:#1B5E20
+    classDef worker fill:#F3E5F5,stroke:#4A148C,stroke-width:2px,color:#4A148C
+    classDef router fill:#FCE4EC,stroke:#880E4F,stroke-width:2px,color:#880E4F
+    linkStyle 1 stroke:#2962FF,fill:none
+    linkStyle 4 stroke:#2962FF,fill:none
+    linkStyle 5 stroke:#2962FF,fill:none
